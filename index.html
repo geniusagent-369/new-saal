@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two years of us, forever to go</title>
+<meta name="claude:search" content="A romantic New Year greeting for a partner, celebrating two years together. Open an envelope, turn over notes, release lanterns and hold a heart for fireworks, with soft music.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeef1;--bg2:#f3dcea;--ink:#34204a;--rose:#b83f68;--card:#fffafb;--glow:#e8934f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1c1130;--bg2:#321b45;--ink:#f8e9f1;--rose:#f59ab3;--card:#3a2451;--glow:#ffb877}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1c1130;--bg2:#321b45;--ink:#f8e9f1;--rose:#f59ab3;--card:#3a2451;--glow:#ffb877}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2),var(--bg));color:var(--ink);font:18px/1.65 Karla,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.2;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,8vw,4.2rem)}h2{font-size:clamp(1.6rem,5vw,2.4rem)}
+section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 20px;max-width:760px;margin:auto}
+p{max-width:34em;margin:8px auto}
+button{font:600 1rem Karla,sans-serif;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--rose);border-radius:40px;padding:12px 24px}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#env{width:min(300px,80vw);height:200px;border-radius:12px;position:relative;margin-top:24px;padding:0;overflow:hidden}
+#env:before{content:"";position:absolute;inset:0 0 45% 0;background:var(--bg2);clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:relative;display:block;font-size:3.4rem;color:var(--rose);animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.notes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:20px}
+.note{width:200px;min-height:170px;border-radius:6px 28px 6px 28px;font-weight:400}
+.note[aria-pressed=true]{background:var(--rose);color:var(--bg)}
+#sky{position:relative;width:100%;height:340px;margin:16px 0;overflow:hidden}
+.lan{position:absolute;bottom:-90px;width:64px;height:80px;border-radius:45% 45% 30% 30%;background:radial-gradient(circle at 50% 75%,#fff3c4,#ffb877 45%,#e86f7e);box-shadow:0 0 34px #ffb877;animation:rise 9s ease-out forwards}
+@keyframes rise{to{bottom:110%}}
+#wish{min-height:3.4em;font:1.3rem 'Young Serif',serif}
+#hold{width:150px;height:150px;border-radius:50%;font-size:3.6rem;color:var(--rose);margin:20px;touch-action:none;user-select:none;-webkit-user-select:none;background:conic-gradient(var(--glow) var(--p,0%),var(--card) 0)}
+#inf{font:5rem 'Young Serif',serif;color:var(--rose);line-height:1.1}
+#mute{position:fixed;right:14px;bottom:14px;padding:8px 16px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;scroll-behavior:auto}.lan{animation:none;bottom:40%}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section id="gate">
+<h1>For my favourite person</h1>
+<p>There’s something inside for you. Turn your sound on.</p>
+<button id="env" aria-label="Open your letter"><span>♥</span>Tap to open</button>
+</section>
+
+<main id="story" hidden>
+<section>
+<h1>Two years of us, and forever still to go</h1>
+<p>We fought. We loved. We came back to each other. And I’d pick you again.</p>
+<p>Scroll slowly, my love ↓</p>
+</section>
+
+<section>
+<h2>Our two years, honestly</h2>
+<p>Turn over each note.</p>
+<div class="notes">
+<button class="note" data-b="I’m sorry for the times I made it harder. Thank you for staying to work it out.">The fights</button>
+<button class="note" data-b="Your laugh, our silly talks, the way an ordinary day felt special with you.">The love</button>
+<button class="note" data-b="We’re still here. That’s my favourite thing we’ve ever made.">The best part</button>
+</div>
+</section>
+
+<section>
+<h2>Send our wishes into the sky</h2>
+<div id="sky"></div>
+<p id="wish" aria-live="polite">Six lanterns are waiting for you.</p>
+<button id="release">Release a lantern</button>
+</section>
+
+<section>
+<h2>One last surprise</h2>
+<p id="hint">Press and hold the heart to promise me another year.</p>
+<button id="hold" aria-label="Hold to promise">♥</button>
+<div id="final" hidden aria-live="polite">
+<p>Just one year? Not enough.</p>
+<div id="inf">3</div>
+<h2>Happy New Year, my love</h2>
+<p>Here’s to softer fights, longer hugs and unlimited years with you. You are my home, this year and every one after.</p>
+<button id="again">More fireworks</button>
+</div>
+</section>
+</main>
+<button id="mute" hidden>Music off</button>
+
+<script>
+const $=s=>document.querySelector(s);
+let ac,timer,n=0;
+const tune=[523,659,784,880,784,659,587,698,880,1047,880,698];
+function ping(f){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.7)}
+function play(on){clearInterval(timer);timer=null;if(on){try{ac=ac||new AudioContext();ac.resume();timer=setInterval(()=>ping(tune[n++%tune.length]),520)}catch(e){}}$('#mute').textContent=on?'Music off':'Music on'}
+$('#env').onclick=()=>{$('#gate').hidden=true;$('#story').hidden=false;$('#mute').hidden=false;play(true);scrollTo(0,0);boom(4)};
+$('#mute').onclick=()=>play(!timer);
+
+document.querySelectorAll('.note').forEach(b=>{const front=b.textContent;b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?b.dataset.b:front}});
+
+const wishes=['May we listen before we argue.','May we never go to sleep feeling alone.','Forver Each Others.','May your dreams come true, with me cheering loudest.','May we always say sorry and mean it.','And may “us” never have an ending.'];
+let w=0;
+$('#release').onclick=e=>{const l=document.createElement('div');l.className='lan';l.style.left=(8+(w*31)%76)+'%';$('#sky').append(l);setTimeout(()=>l.remove(),9500);$('#wish').textContent=wishes[w%6];w++;e.target.textContent=w<6?'Release another ('+(6-w)+' left)':'Send one more';if(w===6)boom(3)};
+
+const c=$('#fx'),x=c.getContext('2d');let parts=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+function boom(k){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<k;i++)setTimeout(()=>{const cx=Math.random()*c.width,cy=c.height*(.15+Math.random()*.45),h=['#ffb877','#f56f98','#b98cff'][i%3];for(let j=0;j<60;j++){const a=j/60*6.283,v=1+Math.random()*3;parts.push({x:cx,y:cy,u:Math.cos(a)*v,v:Math.sin(a)*v,l:80,h})}},i*350)}
+(function draw(){x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>--p.l>0);for(const p of parts){p.x+=p.u;p.y+=p.v;p.v+=.03;x.globalAlpha=p.l/80;x.fillStyle=p.h;x.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)})();
+
+const h=$('#hold');let q=0,hi,done=false;
+function down(){if(done||hi)return;hi=setInterval(()=>{q+=2;h.style.setProperty('--p',q+'%');if(q>=100){done=true;up();finish()}},40)}
+function up(){clearInterval(hi);hi=null;if(!done){q=0;h.style.setProperty('--p','0%')}}
+h.onpointerdown=down;h.onpointerup=h.onpointerleave=h.onpointercancel=h.onblur=up;h.oncontextmenu=e=>e.preventDefault();
+h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();down()}};h.onkeyup=up;
+function finish(){h.hidden=true;$('#hint').hidden=true;$('#final').hidden=false;boom(8);const y=[3,5,10,25,50,100,'∞'];let i=0;const t=setInterval(()=>{$('#inf').textContent=y[i++];if(i===y.length)clearInterval(t)},450)}
+$('#again').onclick=()=>boom(6);
+</script>
+</body>
+</html>
